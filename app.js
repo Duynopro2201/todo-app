@@ -9,8 +9,19 @@ addBtn.addEventListener('click', function() {
         const li = document.createElement('li');
         li.textContent = taskText;
 
+        const deleteBtn = document.createElement('button');
+        deleteBtn.textContent = 'X';
+        deleteBtn.style.backgroundColor = '#dc3545';
+        deleteBtn.style.marginLeft = '10px';
+        
+        deleteBtn.addEventListener('click', function() {
+            taskList.removeChild(li);
+        });
+        
+        li.appendChild(deleteBtn);
+        // ----------------------------------------
+
         taskList.appendChild(li);
-    
         taskInput.value = "";
     }
 });
